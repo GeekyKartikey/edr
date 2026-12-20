@@ -17,6 +17,15 @@ EDR finds its origins in Hardhat Network but incorporates the lessons we have le
 - **Source-level code coverage** via Solidity instrumentation.
 - **Per-function and per-deployment gas reports** with proxy delegation chain tracking.
 
+## Run a local provider in Rust
+
+From the repository root, run `cargo run --locked -p edr_provider --example local_provider`.
+The [example](crates/edr_provider/examples/local_provider.rs) creates a local Ethereum L1 chain without signing keys and checks that `eth_accounts` returns `[]`.
+It uses the workspace crates directly and needs no RPC endpoint.
+
+The example keeps a Tokio runtime alive and calls the provider from synchronous `main`.
+`Provider::new` starts a dedicated thread, and `handle_request` blocks the calling thread while it waits for a reply.
+
 ## Spec Compliance
 
 For a list of EIPs and chain specifications that EDR does not fully support, including workarounds, see [spec-compliance/](spec-compliance/README.md).
